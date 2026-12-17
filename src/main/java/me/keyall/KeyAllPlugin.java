@@ -35,13 +35,10 @@ public class KeyAllPlugin extends JavaPlugin implements TabExecutor {
 
     private KeyAllExpansion expansion;
 
-    @Override
-    public void onEnable() {
-        saveDefaultConfig();
-
-        if (!new File(getDataFolder(), "messages.yml").exists()) {
-            saveResource("messages.yml", false);
-        }
+   @Override
+public String getVersion() {
+    return KeyAllPlugin.this.getDescription().getVersion();
+}
 
         loadMessages();
 
