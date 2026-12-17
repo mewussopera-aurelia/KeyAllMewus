@@ -4,11 +4,16 @@ version: '${project.version}'
 api-version: '1.20'
 folia-supported: true
 description: Tum online oyunculara otomatik/manuel kasa anahtari dagitir.
+softdepend:
+  - PlaceholderAPI
+
 commands:
   keyall:
     description: KeyAll ana komutu
     usage: /keyall <profil|list|reload>
-    aliases: [anahtardagit]
+    aliases:
+      - anahtardagit
+
 permissions:
   keyall.use:
     description: /keyall <profil> kullanimi
