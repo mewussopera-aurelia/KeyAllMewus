@@ -1,4 +1,3 @@
-
 package me.keyall;
 
 import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
@@ -35,10 +34,13 @@ public class KeyAllPlugin extends JavaPlugin implements TabExecutor {
 
     private KeyAllExpansion expansion;
 
-   @Override
-public String getVersion() {
-    return KeyAllPlugin.this.getDescription().getVersion();
-}
+    @Override
+    public void onEnable() {
+        saveDefaultConfig();
+
+        if (!new File(getDataFolder(), "messages.yml").exists()) {
+            saveResource("messages.yml", false);
+        }
 
         loadMessages();
 
@@ -52,7 +54,7 @@ public String getVersion() {
             expansion.register();
             getLogger().info("PlaceholderAPI destegi aktif.");
         } else {
-            getLogger().warning("PlaceholderAPI bulunamadi! Sayaç placeholder'i kullanilamaz.");
+            getLogger().warning("PlaceholderAPI bulunamadi! Sayac placeholder'i kullanilamaz.");
         }
 
         setupAuto();
@@ -104,6 +106,7 @@ public String getVersion() {
         autoIntervalMillis = minutes * 60L * 1000L;
         nextAutoRunAt = System.currentTimeMillis() + autoIntervalMillis;
 
+        // Her saniye kontrol eder, sure dolunca dagitir
         autoTask = Bukkit.getGlobalRegionScheduler().runAtFixedRate(
                 this,
                 task -> checkAuto(),
@@ -111,22 +114,15 @@ public String getVersion() {
                 20L
         );
 
-        getLogger().info(
-                "Otomatik KeyAll aktif: her " + minutes + " dakikada."
-        );
+        getLogger().info("Otomatik KeyAll aktif: her " + minutes + " dakikada.");
     }
 
     private void checkAuto() {
         if (nextAutoRunAt <= 0L) return;
-
         if (System.currentTimeMillis() < nextAutoRunAt) return;
-
         if (running.get()) return;
 
-        String profile = getConfig().getString(
-                "settings.auto.profile",
-                "siradan"
-        );
+        String profile = getConfig().getString("settings.auto.profile", "default");
 
         giveAll(profile, msg("auto-sender"), true);
     }
@@ -138,10 +134,7 @@ public String getVersion() {
     }
 
     private String msg(String path, String... pairs) {
-        String s = messages.getString(
-                path,
-                "&cMesaj bulunamadi: " + path
-        );
+        String s = messages.getString(path, "&cMesaj bulunamadi: " + path);
 
         for (int i = 0; i + 1 < pairs.length; i += 2) {
             s = s.replace(pairs[i], pairs[i + 1]);
@@ -151,9 +144,7 @@ public String getVersion() {
     }
 
     private void send(CommandSender to, String path, String... pairs) {
-        to.sendMessage(
-                color(messages.getString("prefix", "")) + msg(path, pairs)
-        );
+        to.sendMessage(color(messages.getString("prefix", "")) + msg(path, pairs));
     }
 
     // -------------------------------------------------- dagitim
@@ -162,11 +153,7 @@ public String getVersion() {
         giveAll(profileName, senderName, false);
     }
 
-    private void giveAll(
-            String profileName,
-            String senderName,
-            boolean automatic
-    ) {
+    private void giveAll(String profileName, String senderName, boolean automatic) {
         ConfigurationSection profile =
                 getConfig().getConfigurationSection("profiles." + profileName);
 
@@ -200,17 +187,9 @@ public String getVersion() {
             return;
         }
 
-        final String display = color(
-                profile.getString("display-name", profileName)
-        );
-
+        final String display = color(profile.getString("display-name", profileName));
         final List<String> commands = profile.getStringList("commands");
-
-        final int gap = Math.max(
-                1,
-                getConfig().getInt("settings.ticks-between-players", 2)
-        );
-
+        final int gap = Math.max(1, getConfig().getInt("settings.ticks-between-players", 2));
         final ConsoleCommandSender console = Bukkit.getConsoleSender();
 
         Bukkit.broadcastMessage(
@@ -257,12 +236,12 @@ public String getVersion() {
                             );
 
                             if (automatic) {
-                                nextAutoRunAt =
-                                        System.currentTimeMillis() + autoIntervalMillis;
+                                nextAutoRunAt = System.currentTimeMillis() + autoIntervalMillis;
 
                                 getLogger().info(
                                         "Otomatik KeyAll tamamlandi. Sonraki dagitim "
-                                                + "bir saat sonra."
+                                                + (autoIntervalMillis / 60000L)
+                                                + " dakika sonra."
                                 );
                             }
                         }
@@ -272,11 +251,7 @@ public String getVersion() {
         }
     }
 
-    private void notifyPlayer(
-            Player player,
-            ConfigurationSection profile,
-            String display
-    ) {
+    private void notifyPlayer(Player player, ConfigurationSection profile, String display) {
         player.sendMessage(
                 color(messages.getString("prefix", ""))
                         + msg("player-received", "%key%", display)
@@ -286,9 +261,7 @@ public String getVersion() {
 
         if (!soundName.isEmpty()) {
             try {
-                Sound sound = Sound.valueOf(
-                        soundName.toUpperCase(Locale.ROOT)
-                );
+                Sound sound = Sound.valueOf(soundName.toUpperCase(Locale.ROOT));
 
                 player.playSound(
                         player.getLocation(),
@@ -303,13 +276,10 @@ public String getVersion() {
         }
 
         if (profile.getBoolean("title.enabled", false)) {
-            String title = color(
-                    profile.getString("title.title", "")
-            );
+            String title = color(profile.getString("title.title", ""));
 
             String sub = color(
-                    profile.getString("title.subtitle", "")
-                            .replace("%key%", display)
+                    profile.getString("title.subtitle", "").replace("%key%", display)
             );
 
             player.sendTitle(title, sub, 10, 40, 10);
@@ -318,29 +288,21 @@ public String getVersion() {
 
     // -------------------------------------------------- placeholder
 
+    private long getSecondsLeft() {
+        if (nextAutoRunAt <= 0L) return 0L;
+
+        long remaining = Math.max(0L, nextAutoRunAt - System.currentTimeMillis());
+        return remaining / 1000L;
+    }
+
     private String getRemainingTime() {
-        if (nextAutoRunAt <= 0L) {
-            return "00:00:00";
-        }
-
-        long remaining = Math.max(
-                0L,
-                nextAutoRunAt - System.currentTimeMillis()
-        );
-
-        long seconds = remaining / 1000L;
+        long seconds = getSecondsLeft();
 
         long hours = seconds / 3600L;
         long minutes = (seconds % 3600L) / 60L;
         long secs = seconds % 60L;
 
-        return String.format(
-                Locale.ROOT,
-                "%02d:%02d:%02d",
-                hours,
-                minutes,
-                secs
-        );
+        return String.format(Locale.ROOT, "%02d:%02d:%02d", hours, minutes, secs);
     }
 
     private class KeyAllExpansion extends PlaceholderExpansion {
@@ -357,7 +319,7 @@ public String getVersion() {
 
         @Override
         public String getVersion() {
-            return getPlugin().getDescription().getVersion();
+            return KeyAllPlugin.this.getDescription().getVersion();
         }
 
         @Override
@@ -367,23 +329,23 @@ public String getVersion() {
 
         @Override
         public String onRequest(OfflinePlayer player, String params) {
-            if (params.equalsIgnoreCase("time")) {
-                return getRemainingTime();
+            switch (params.toLowerCase(Locale.ROOT)) {
+                case "time":
+                    return getRemainingTime();
+                case "minutes":
+                    return String.valueOf(getSecondsLeft() / 60L);
+                case "seconds":
+                    return String.valueOf(getSecondsLeft());
+                default:
+                    return null;
             }
-
-            return null;
         }
     }
 
     // -------------------------------------------------- komut
 
     @Override
-    public boolean onCommand(
-            CommandSender sender,
-            Command command,
-            String label,
-            String[] args
-    ) {
+    public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0) {
             send(sender, "usage");
             return true;
@@ -408,24 +370,16 @@ public String getVersion() {
         }
 
         if (sub.equals("list")) {
-            ConfigurationSection profiles =
-                    getConfig().getConfigurationSection("profiles");
+            ConfigurationSection profiles = getConfig().getConfigurationSection("profiles");
 
             send(sender, "list-header");
 
             if (profiles != null) {
                 for (String key : profiles.getKeys(false)) {
-                    String display = profiles.getString(
-                            key + ".display-name",
-                            key
-                    );
+                    String display = profiles.getString(key + ".display-name", key);
 
                     sender.sendMessage(
-                            msg(
-                                    "list-entry",
-                                    "%profile%", key,
-                                    "%display%", color(display)
-                            )
+                            msg("list-entry", "%profile%", key, "%display%", color(display))
                     );
                 }
             }
@@ -435,9 +389,7 @@ public String getVersion() {
 
         String profileName = args[0];
 
-        if (!getConfig().isConfigurationSection(
-                "profiles." + profileName
-        )) {
+        if (!getConfig().isConfigurationSection("profiles." + profileName)) {
             send(sender, "unknown-profile", "%profile%", profileName);
             return true;
         }
@@ -457,12 +409,7 @@ public String getVersion() {
     }
 
     @Override
-    public List<String> onTabComplete(
-            CommandSender sender,
-            Command command,
-            String alias,
-            String[] args
-    ) {
+    public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
         List<String> out = new ArrayList<>();
 
         if (args.length != 1) return out;
@@ -474,8 +421,7 @@ public String getVersion() {
             options.add("reload");
         }
 
-        ConfigurationSection profiles =
-                getConfig().getConfigurationSection("profiles");
+        ConfigurationSection profiles = getConfig().getConfigurationSection("profiles");
 
         if (profiles != null) {
             options.addAll(profiles.getKeys(false));
