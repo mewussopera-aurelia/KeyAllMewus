@@ -3,21 +3,22 @@
 #   Renk kodlari: &a &b &c ... | Placeholder'lar mesaja gore degisir
 # ==========================================
 
-prefix: "&8[&6KeyAll&8] &r"
 
-no-permission: "&cBu komut icin yetkin yok."
-usage: "&eKullanim: &f/keyall <profil> &7| &f/keyall list &7| &f/keyall reload"
+prefix: "&6&lᴀᴜʀᴇʟɪᴀɴᴡ &8» &r"
+
+no-permission: "&cBu komut için yetkin yok."
+usage: "&eKullanım: &6/keyall <profil> &8| &e/keyall list &8| &6/keyall reload"
 reloaded: "&aConfig ve mesajlar yenilendi."
-unknown-profile: "&cBoyle bir profil yok: &f%profile%"
-list-header: "&eMevcut profiller:"
-list-entry: "&8- &f%profile% &7(%display%&7)"
-already-running: "&cZaten bir keyall dagitiliyor, bitmesini bekle."
-no-players: "&cDagitilacak online oyuncu yok."
+unknown-profile: "&cBöyle bir profil yok: &e%profile%"
+list-header: "&6Mevcut profiller:"
+list-entry: "&8- &e%profile% &8(&7%display%&8)"
+already-running: "&cZaten bir KeyAll dağıtılıyor, bitmesini bekle."
+no-players: "&cDağıtılacak online oyuncu yok."
 
-# Herkese gonderilen mesajlar (%sender% = veren kisi/otomatik, %key% = paket adi, %count% = oyuncu sayisi)
-broadcast-start: "&e%sender% &7tarafindan &e%count% &7oyuncuya &f%key% &7dagitiliyor!"
-broadcast-finish: "&a%key% &7dagitimi tamamlandi!"
-auto-sender: "Sistem"
+# Herkese gönderilen mesajlar
+broadcast-start: "&e%sender% &7tarafından &6%count% &7oyuncuya &6&l%key% &7dağıtılıyor!"
+broadcast-finish: "&a%key% &7dağıtımı tamamlandı!"
+auto-sender: "&6Sistem"
 
-# Her oyuncuya ozel mesaj
-player-received: "&aHesabina &f%key% &aeklendi!"
+# Her oyuncuya özel mesaj
+player-received: "&eHesabına &6&l%key% &aeklendi!"
