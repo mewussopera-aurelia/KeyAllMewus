@@ -1,0 +1,23 @@
+# ==========================================
+#   KeyAll - messages.yml
+#   Renk kodlari: &a &b &c ... | Placeholder'lar mesaja gore degisir
+# ==========================================
+
+prefix: "&8[&6KeyAll&8] &r"
+
+no-permission: "&cBu komut icin yetkin yok."
+usage: "&eKullanim: &f/keyall <profil> &7| &f/keyall list &7| &f/keyall reload"
+reloaded: "&aConfig ve mesajlar yenilendi."
+unknown-profile: "&cBoyle bir profil yok: &f%profile%"
+list-header: "&eMevcut profiller:"
+list-entry: "&8- &f%profile% &7(%display%&7)"
+already-running: "&cZaten bir keyall dagitiliyor, bitmesini bekle."
+no-players: "&cDagitilacak online oyuncu yok."
+
+# Herkese gonderilen mesajlar (%sender% = veren kisi/otomatik, %key% = paket adi, %count% = oyuncu sayisi)
+broadcast-start: "&e%sender% &7tarafindan &e%count% &7oyuncuya &f%key% &7dagitiliyor!"
+broadcast-finish: "&a%key% &7dagitimi tamamlandi!"
+auto-sender: "Sistem"
+
+# Her oyuncuya ozel mesaj
+player-received: "&aHesabina &f%key% &aeklendi!"
