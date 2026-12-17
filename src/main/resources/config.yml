@@ -1,47 +1,84 @@
 # ==========================================
-#   KeyAll - config.yml  (Folia destekli)
+#   KeyAll - config.yml (Folia destekli)
 # ==========================================
 
 settings:
-  # Oyuncular arasi gecikme (tick). 1 tick = 0.05sn. Lag olmasin diye oyunculara sirayla verilir.
   ticks-between-players: 2
 
-  # Otomatik keyall
   auto:
     enabled: false
     interval-minutes: 60
     profile: default
 
-# Her profil bir "keyall paketi"dir. /keyall <profil> ile verilir.
-# Komutlar KONSOLDAN calisir. Placeholder'lar:
-#   %player%  -> oyuncu adi
-#   %profile% -> profil adi
-#
-# Ornekler (kasa pluginine gore degistir):
-#   CrazyCrates   : "crazycrates give virtual common 1 %player%"
-#   ExcellentCrates: "crate key give %player% common 1"
-#   AdvancedCrates: "acrates givekey %player% common 1"
 profiles:
-  default:
-    display-name: "&6Genel Anahtar"
+  siradan:
+    display-name: "&aꜱɪʀᴀᴅᴀɴ ᴋᴀꜱᴀ"
     commands:
-      - "crate key give %player% common 1"
+      - "crates givekey %player% common virtuell 1"
     sound: ENTITY_PLAYER_LEVELUP
     sound-volume: 1.0
     sound-pitch: 1.0
     title:
       enabled: true
-      title: "&6&lKEYALL"
-      subtitle: "&e%key% &7aldin!"
-  rare:
-    display-name: "&dEfsane Anahtar"
+      title: "&a&lꜱɪʀᴀᴅᴀɴ ᴋᴀꜱᴀ"
+      subtitle: "&aꜱɪʀᴀᴅᴀɴ ᴋᴀꜱᴀsɪ ᴀʟᴅɪɴ!"
+
+  altin:
+    display-name: "&6ᴀʟᴛɪɴ ᴋᴀꜱᴀ"
     commands:
-      - "crate key give %player% rare 1"
-      - "crate key give %player% common 2"
+      - "crates givekey %player% gold virtuell 1"
     sound: ENTITY_PLAYER_LEVELUP
     sound-volume: 1.0
-    sound-pitch: 1.2
+    sound-pitch: 1.0
     title:
       enabled: true
-      title: "&d&lKEYALL"
-      subtitle: "&e%key% &7aldin!"
+      title: "&6&lᴀʟᴛɪɴ ᴋᴀꜱᴀ"
+      subtitle: "&6ᴀʟᴛɪɴ ᴋᴀꜱᴀsɪ ᴀʟᴅɪɴ!"
+
+  ametist:
+    display-name: "&5ᴀᴍᴇᴛɪꜱᴛ ᴋᴀꜱᴀ"
+    commands:
+      - "crates givekey %player% amethyst virtuell 1"
+    sound: ENTITY_PLAYER_LEVELUP
+    sound-volume: 1.0
+    sound-pitch: 1.0
+    title:
+      enabled: true
+      title: "&5&lᴀᴍᴇᴛɪꜱᴛ ᴋᴀꜱᴀ"
+      subtitle: "&5ᴀᴍᴇᴛɪꜱᴛ ᴋᴀꜱᴀsɪ ᴀʟᴅɪɴ!"
+
+  kizil:
+    display-name: "&cᴋɪᴢɪʟ ᴋᴀꜱᴀ"
+    commands:
+      - "crates givekey %player% crimson virtuell 1"
+    sound: ENTITY_PLAYER_LEVELUP
+    sound-volume: 1.0
+    sound-pitch: 1.0
+    title:
+      enabled: true
+      title: "&c&lᴋɪᴢɪʟ ᴋᴀꜱᴀ"
+      subtitle: "&cᴋɪᴢɪʟ ᴋᴀꜱᴀsɪ ᴀʟᴅɪɴ!"
+
+  seckin:
+    display-name: "&1ꜱᴇᴄᴋɪɴ ᴋᴀꜱᴀ"
+    commands:
+      - "crates givekey %player% prime virtuell 1"
+    sound: ENTITY_PLAYER_LEVELUP
+    sound-volume: 1.0
+    sound-pitch: 1.0
+    title:
+      enabled: true
+      title: "&1&lꜱᴇᴄᴋɪɴ ᴋᴀꜱᴀ"
+      subtitle: "&1ꜱᴇᴄᴋɪɴ ᴋᴀꜱᴀsɪ ᴀʟᴅɪɴ!"
+
+  yilbasi:
+    display-name: "&fʏɪʟʙᴀꜱɪ ᴋᴀꜱᴀ"
+    commands:
+      - "crates givekey %player% yilbasi virtuell 1"
+    sound: ENTITY_PLAYER_LEVELUP
+    sound-volume: 1.0
+    sound-pitch: 1.0
+    title:
+      enabled: true
+      title: "&f&lʏɪʟʙᴀꜱɪ ᴋᴀꜱᴀ"
+      subtitle: "&fʏɪʟʙᴀꜱɪ ᴋᴀꜱᴀsɪ ᴀʟᴅɪɴ!"
